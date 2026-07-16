@@ -1,0 +1,200 @@
+@font-face {
+	font-weight: normal;
+	font-style: normal;
+	font-family: "woodmart-font";
+	src: url("//agency1100.com/bebebum/wp-content/themes/woodmart/fonts/woodmart-font-1-300.woff2?v=7.6.0") format("woff2");
+}
+
+:root {
+	--wd-text-font: "Lora", Arial, Helvetica, sans-serif;
+	--wd-text-font-weight: 400;
+	--wd-text-color: #767676;
+	--wd-text-font-size: 14px;
+	--wd-title-font: "Cormorant", Arial, Helvetica, sans-serif;
+	--wd-title-font-weight: 400;
+	--wd-title-color: #242424;
+	--wd-entities-title-font: "Cormorant", Arial, Helvetica, sans-serif;
+	--wd-entities-title-font-weight: 400;
+	--wd-entities-title-color: #333333;
+	--wd-entities-title-color-hover: rgb(51 51 51 / 65%);
+	--wd-alternative-font: "Lora", Arial, Helvetica, sans-serif;
+	--wd-widget-title-font: "Cormorant", Arial, Helvetica, sans-serif;
+	--wd-widget-title-font-weight: 400;
+	--wd-widget-title-transform: uppercase;
+	--wd-widget-title-color: #333;
+	--wd-widget-title-font-size: 18px;
+	--wd-header-el-font: "Cormorant", Arial, Helvetica, sans-serif;
+	--wd-header-el-font-weight: 400;
+	--wd-header-el-transform: uppercase;
+	--wd-header-el-font-size: 14px;
+	--wd-primary-color: rgb(195,147,91);
+	--wd-alternative-color: #fbbc34;
+	--wd-link-color: #333333;
+	--wd-link-color-hover: #242424;
+	--btn-default-bgcolor: #f7f7f7;
+	--btn-default-bgcolor-hover: #efefef;
+	--btn-accented-bgcolor: rgb(195,147,91);
+	--btn-accented-bgcolor-hover: rgb(169,127,79);
+	--wd-form-brd-width: 1px;
+	--notices-success-bg: #459647;
+	--notices-success-color: #fff;
+	--notices-warning-bg: #E0B252;
+	--notices-warning-color: #fff;
+	--wd-sticky-btn-height: 95px;
+}
+:is(.shop-content-area.wd-builder-off,.wd-wishlist-content,.related-and-upsells,.cart-collaterals,.wd-shop-product,.wd-fbt) .wd-products-with-bg, :is(.shop-content-area.wd-builder-off,.wd-wishlist-content,.related-and-upsells,.cart-collaterals,.wd-shop-product,.wd-fbt) .wd-products-with-bg :is(.wd-product,.wd-cat) {
+	--wd-prod-bg:rgb(255,255,255);
+	--wd-bordered-bg:rgb(255,255,255);
+}
+.woodmart-woocommerce-layered-nav .wd-scroll-content {
+	max-height: 223px;
+}
+.wd-popup.wd-age-verify {
+	--wd-popup-width: 500px;
+}
+.wd-popup.wd-promo-popup {
+	background-color: #111111;
+	background-image: url(https://agency1100.com/bebebum/wp-content/uploads/2021/08/promo-popup.jpg);
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: center center;
+	--wd-popup-width: 800px;
+	--wd-popup-padding: 15px;
+}
+.page-title-default {
+	background-color: #0a0a0a;
+	background-image: url(https://agency1100.com/bebebum/wp-content/uploads/2021/09/jewellery-page-title.jpg);
+	background-size: cover;
+	background-position: center center;
+}
+.footer-container {
+	background-color: rgb(234,234,234);
+	background-image: none;
+}
+.page .main-page-wrapper {
+	background-color: rgb(255,255,255);
+	background-image: none;
+}
+.single-product .main-page-wrapper {
+	background-color: rgb(244,244,244);
+	background-image: none;
+}
+.wd-popup.popup-quick-view {
+	--wd-popup-width: 920px;
+}
+
+@media (max-width: 1024px) {
+	:root {
+		--wd-sticky-btn-height: 95px;
+	}
+
+}
+
+@media (max-width: 768.98px) {
+	:root {
+		--wd-sticky-btn-height: 42px;
+	}
+
+}
+:root{
+--wd-container-w: 1222px;
+--wd-form-brd-radius: 0px;
+--btn-default-color: #333;
+--btn-default-color-hover: #333;
+--btn-accented-color: #fff;
+--btn-accented-color-hover: #fff;
+--btn-default-brd-radius: 0px;
+--btn-default-box-shadow: none;
+--btn-default-box-shadow-hover: none;
+--btn-default-box-shadow-active: none;
+--btn-default-bottom: 0px;
+--btn-accented-bottom-active: -1px;
+--btn-accented-brd-radius: 0px;
+--btn-accented-box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .15);
+--btn-accented-box-shadow-hover: inset 0 -2px 0 rgba(0, 0, 0, .15);
+--wd-brd-radius: 0px;
+}
+
+@media (min-width: 1239px) {
+.platform-Windows .wd-section-stretch > .elementor-container {
+margin-left: auto;
+margin-right: auto;
+}
+}
+
+@media (min-width: 1222px) {
+html:not(.platform-Windows) .wd-section-stretch > .elementor-container {
+margin-left: auto;
+margin-right: auto;
+}
+}
+
+
+:is(.color-scheme-light,.whb-color-light) .wd-nav[class*="wd-style-"] {
+    --nav-color: #000000;
+    --nav-color-hover: rgb(0 0 0 / 80%);
+    --nav-color-active: rgb(0 0 0 / 80%);
+    --nav-chevron-color: rgb(0 0 0 / 60%);
+}
+.whb-color-light .wd-tools-element {
+    --wd-header-el-color: #000000 !important;
+    --wd-header-el-color-hover: rgb(0 0 0 / 80%) !important;
+}
+/*animated text home page  */
+   .animated-text {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+           
+        }
+        .containeres {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .heart {
+            font-size: 30px;
+            color: red;
+        }
+        .typing-container {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 2px solid #333;
+            padding-right: 5px;
+            animation: blink 0.7s infinite;
+            
+            text-align: center;
+        }
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+    /*  logo */
+
+		.wd-logo img[width]:not([src$=".svg"]) {
+   			 width: 100vw !important;
+    			object-fit: cover !important;
+		 }
+
+.wd-product .wd-entities-title {
+    letter-spacing: .15em;
+}
+.woodmart-prefooter {
+	display: none !important;
+}
+
+ 
+@media (min-width: 1025px) {
+	.whb-column {
+    justify-content: center;
+	  letter-spacing: 2.4px;
+}
+.wd-slider>.wd-carousel-inner {
+    padding-top: 100px !important;
+}
+}
+
