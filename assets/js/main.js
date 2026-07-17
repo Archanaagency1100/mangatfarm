@@ -336,6 +336,222 @@
 
 })()
 
+// -------------kanatal Glimpse js from index page ------------
 
- 	  
-	  
+ document.addEventListener("DOMContentLoaded", function () {
+    const section = document.querySelector(".kanatal-reels-section");
+    const container = document.querySelector(".kanatal-reels-container");
+    const track = document.querySelector(".kanatal-reels-track");
+    const progress = document.querySelector(".reels-progress span");
+    const cards = document.querySelectorAll(".kanatal-reel-card");
+
+    if (!section || !container || !track) return;
+
+    let maxMove = 0;
+    let sectionStart = 0;
+    let sectionHeight = 0;
+    let ticking = false;
+
+    /*--------------------------------------------------------------
+    # Video autoplay + mute/unmute
+    --------------------------------------------------------------*/
+
+    cards.forEach(function (card) {
+      const video = card.querySelector("video");
+      const soundButton = card.querySelector(".reel-sound-btn");
+      const soundIcon = soundButton ? soundButton.querySelector("i") : null;
+
+      if (!video) return;
+
+      video.muted = true;
+      video.playsInline = true;
+
+      const observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              video.play().catch(function () {});
+            } else {
+              video.pause();
+            }
+          });
+        },
+        {
+          threshold: 0.25
+        }
+      );
+
+      observer.observe(card);
+
+      if (soundButton && soundIcon) {
+        soundButton.addEventListener("click", function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+
+          video.muted = !video.muted;
+
+          if (video.muted) {
+            soundIcon.className = "bi bi-volume-mute-fill";
+            soundButton.setAttribute("aria-label", "Unmute video");
+          } else {
+            soundIcon.className = "bi bi-volume-up-fill";
+            soundButton.setAttribute("aria-label", "Mute video");
+          }
+
+          video.play().catch(function () {});
+        });
+      }
+    });
+
+    /*--------------------------------------------------------------
+    # Desktop/Laptop sticky scroll calculation
+    --------------------------------------------------------------*/
+
+    function isDesktopMode() {
+      return window.innerWidth > 991;
+    }
+
+    function calculateScrollValues() {
+      if (!isDesktopMode()) {
+        section.style.height = "";
+        track.style.transform = "translate3d(0, 0, 0)";
+        updateNativeProgress();
+        return;
+      }
+
+      const viewportWidth = container.clientWidth;
+      const trackWidth = track.scrollWidth;
+
+      maxMove = Math.max(0, trackWidth - viewportWidth);
+
+      /*
+        Extra scroll height = horizontal distance.
+        This makes normal vertical scroll move the cards horizontally.
+      */
+      sectionHeight = window.innerHeight + maxMove + 180;
+      section.style.height = sectionHeight + "px";
+
+      sectionStart =
+        section.getBoundingClientRect().top + window.scrollY;
+
+      updateStickyScroll();
+    }
+
+    function updateStickyScroll() {
+      if (!isDesktopMode()) return;
+
+      const scrollY = window.scrollY;
+      const rawProgress =
+        (scrollY - sectionStart) /
+        (sectionHeight - window.innerHeight);
+
+      const clampedProgress =
+        Math.min(Math.max(rawProgress, 0), 1);
+
+      const moveX = maxMove * clampedProgress;
+
+      track.style.transform =
+        "translate3d(" + -moveX + "px, 0, 0)";
+
+      if (progress) {
+        progress.style.width =
+          clampedProgress * 100 + "%";
+      }
+    }
+
+    function requestUpdate() {
+      if (ticking) return;
+
+      ticking = true;
+
+      window.requestAnimationFrame(function () {
+        updateStickyScroll();
+        ticking = false;
+      });
+    }
+
+    /*--------------------------------------------------------------
+    # Tablet/Mobile native scroll progress
+    --------------------------------------------------------------*/
+
+    function updateNativeProgress() {
+      if (!progress || isDesktopMode()) return;
+
+      const maxScroll = track.scrollWidth - track.clientWidth;
+
+      const percent =
+        maxScroll > 0
+          ? (track.scrollLeft / maxScroll) * 100
+          : 0;
+
+      progress.style.width = percent + "%";
+    }
+
+    track.addEventListener(
+      "scroll",
+      updateNativeProgress,
+      {
+        passive: true
+      }
+    );
+
+    /*--------------------------------------------------------------
+    # Events
+    --------------------------------------------------------------*/
+
+    window.addEventListener(
+      "scroll",
+      requestUpdate,
+      {
+        passive: true
+      }
+    );
+
+    window.addEventListener(
+      "resize",
+      function () {
+        setTimeout(calculateScrollValues, 150);
+      }
+    );
+
+    window.addEventListener(
+      "load",
+      function () {
+        setTimeout(calculateScrollValues, 250);
+      }
+    );
+
+    calculateScrollValues();
+  });
+  // ------herosection----
+  
+  document.addEventListener("DOMContentLoaded", function () {
+    const hero = document.querySelector(".kanatal-main-hero");
+    const video = document.querySelector(".kanatal-hero-video");
+
+    if (!hero || !video) return;
+
+    function showVideo() {
+      hero.classList.add("video-ready");
+    }
+
+    function keepFallbackImage() {
+      hero.classList.remove("video-ready");
+    }
+
+    video.addEventListener("canplay", function () {
+      showVideo();
+    });
+
+    video.addEventListener("loadeddata", function () {
+      showVideo();
+    });
+
+    video.addEventListener("error", function () {
+      keepFallbackImage();
+    });
+
+    video.play().catch(function () {
+      keepFallbackImage();
+    });
+  });
