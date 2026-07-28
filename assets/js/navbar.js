@@ -94,53 +94,10 @@ document.addEventListener("DOMContentLoaded", () => {
               </div>
             </li>
 
-            <!-- Gallery Dropdown -->
-            <li class="nav-dropdown">
-
-              <button
-                type="button"
-                class="nav-dropdown-toggle"
-              >
+            <li>
+              <a href="gallery.html" data-page="gallery">
                 Gallery
-
-                <i class="bi bi-chevron-down"></i>
-              </button>
-
-              <div class="nav-dropdown-menu">
-
-                <a
-                  href="gallery.html"
-                  data-page="gallery"
-                >
-
-                  <span class="dropdown-icon">
-                    <i class="bi bi-images"></i>
-                  </span>
-
-                  <span>
-                    <strong>Photo Gallery</strong>
-                    <small>Explore our spaces</small>
-                  </span>
-
-                </a>
-
-                <a
-                  href="video-gallery.html"
-                  data-page="video-gallery"
-                >
-
-                  <span class="dropdown-icon orange">
-                    <i class="bi bi-play-btn"></i>
-                  </span>
-
-                  <span>
-                    <strong>Video Gallery</strong>
-                    <small>Watch the experience</small>
-                  </span>
-
-                </a>
-
-              </div>
+              </a>
             </li>
 
             <li>
@@ -386,32 +343,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
           </div>
 
-          <!-- Mobile Gallery -->
-          <div class="mobile-nav-dropdown">
-
-            <button
-              type="button"
-              class="mobile-dropdown-toggle"
-            >
-              <span>
-                <i class="bi bi-images"></i>
-                Gallery
-              </span>
-
-              <i class="bi bi-chevron-down"></i>
-            </button>
-
-            <div class="mobile-submenu">
-              <a href="gallery.html">
-                Photo Gallery
-              </a>
-
-              <a href="video-gallery.html">
-                Video Gallery
-              </a>
-            </div>
-
-          </div>
+          <a href="gallery.html" data-page="gallery">
+            <span>
+              <i class="bi bi-images"></i>
+              Gallery
+            </span>
+            <i class="bi bi-chevron-right"></i>
+          </a>
 
           <a
             href="news.html"

@@ -133,6 +133,11 @@ iframe {
     padding-left: 0;
   }
 
+  .portfolio .gallery-grid-sizer,
+  .portfolio .portfolio-item {
+    width: 33.333333%;
+  }
+
   #portfolio-flters {
     display: flex;
     max-width: 100%;
@@ -230,5 +235,10 @@ iframe {
 
   .mf-location-actions .mf-location-btn {
     width: 100%;
+  }
+
+  .portfolio .gallery-grid-sizer,
+  .portfolio .portfolio-item {
+    width: 50%;
   }
 }

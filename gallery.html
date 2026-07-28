@@ -41,11 +41,11 @@
   <!-- End Header -->
      <!-- ======= Portfolio Section ======= -->
     <section id="gallery" class="portfolio">
-      <div class="container">
+      <div class="container-fluid gallery-container">
 
         <div class="section-title" data-aos="fade-in" data-aos-delay="100">
-          <span class="gallery-eyebrow">Life at Mangat Farms</span>
-          <h1>Moments close to nature</h1>
+          <span class="gallery-eyebrow">Photo Gallery</span>
+          <h1>Stories from our stays</h1>
           <p>Explore quiet mornings, green landscapes and memorable stays across our Meerut farm and Kanatal mountain retreat.</p>
         </div>
 
@@ -62,24 +62,7 @@
 		  
 
         <div class="row portfolio-container" data-aos="fade-up">
-
-          <div class="col-lg-3 col-md-4 col-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/video/poster/1.png" class="img-fluid" alt="Mangat Farms">
-              <div class="portfolio-links">
-                <a href="assets/video/1.mp4" data-gallery="portfolioGallery" data-type="video" class="portfolio-lightbox" title="Mangat Farm - Kanatal, Uttarakhand"><i class="bx bx-plus"></i></a>
-              </div>
-            </div>
-          </div>
-          
-          <div class="col-lg-3 col-md-4 col-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/video/poster/2.png" class="img-fluid" alt="Mangat Farms">
-              <div class="portfolio-links">
-                <a href="assets/video/2.mp4" data-gallery="portfolioGallery" data-type="video" class="portfolio-lightbox" title="Mangat Farm - Kanatal, Uttarakhand"><i class="bx bx-plus"></i></a>
-              </div>
-            </div>
-          </div>
+          <div class="gallery-grid-sizer" aria-hidden="true"></div>
 
          
 
@@ -466,6 +449,58 @@
 
         </div>
 
+        <section class="youtube-gallery" id="youtube-videos" aria-labelledby="youtube-gallery-title">
+          <div class="youtube-gallery-heading">
+            <span class="gallery-eyebrow">Watch the experience</span>
+            <h2 id="youtube-gallery-title">YouTube Videos</h2>
+            <p>Step inside Mangat Farms through orchard walks, mountain views, farm moments and stories from our stays.</p>
+          </div>
+
+          <div class="youtube-video-grid">
+            <article class="youtube-video-card">
+              <div class="youtube-video-frame">
+                <iframe src="https://www.youtube-nocookie.com/embed/1SP38vKJPis" title="Mangat Farms stay experience" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+              <div><span>Stay experience</span><h3>Life close to nature</h3></div>
+            </article>
+
+            <article class="youtube-video-card">
+              <div class="youtube-video-frame">
+                <iframe src="https://www.youtube-nocookie.com/embed/Ksn6NcJOJnA" title="Mangat Farms mountain experience" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+              <div><span>Mountain retreat</span><h3>Quiet days in Kanatal</h3></div>
+            </article>
+
+            <article class="youtube-video-card">
+              <div class="youtube-video-frame">
+                <iframe src="https://www.youtube-nocookie.com/embed/M7VAOWpGBFs" title="Mangat Farms countryside experience" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+              <div><span>Farm retreat</span><h3>Slow living in Meerut</h3></div>
+            </article>
+
+            <article class="youtube-video-card">
+              <div class="youtube-video-frame">
+                <iframe src="https://www.youtube-nocookie.com/embed/czCj5hnFaM4" title="Explore Mangat Farms" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+              <div><span>Explore the property</span><h3>A closer look at the farm</h3></div>
+            </article>
+
+            <article class="youtube-video-card">
+              <div class="youtube-video-frame">
+                <iframe src="https://www.youtube-nocookie.com/embed/q2ve0eQgvSM" title="Nature at Mangat Farms" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+              <div><span>Nature stories</span><h3>Green spaces and open skies</h3></div>
+            </article>
+
+            <article class="youtube-video-card">
+              <div class="youtube-video-frame">
+                <iframe src="https://www.youtube-nocookie.com/embed/KBev8YHNz-4" title="Mangat Farms guest journey" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+              <div><span>Guest journey</span><h3>Memories made at Mangat Farms</h3></div>
+            </article>
+          </div>
+        </section>
+
       </div>
     </section><!-- End Portfolio Section -->
   <div id="footer-placeholder"></div>
@@ -490,9 +525,12 @@
       const startGallery = function () {
         const iso = new Isotope(container, {
           itemSelector: '.portfolio-item',
-          layoutMode: 'fitRows',
+          layoutMode: 'masonry',
           percentPosition: true,
-          transitionDuration: '0.45s'
+          transitionDuration: '0.45s',
+          masonry: {
+            columnWidth: '.gallery-grid-sizer'
+          }
         });
 
         filters.forEach(function (filterButton) {
