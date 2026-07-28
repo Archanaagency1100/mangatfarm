@@ -13,7 +13,7 @@
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
@@ -26,6 +26,8 @@
   <!-- Template Main CSS File -->
  <link href="assets/css/navbar.css" rel="stylesheet">
   <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/inner-pages.css" rel="stylesheet">
+  <link href="assets/css/footer.css" rel="stylesheet">
 	
 
 
@@ -39,7 +41,8 @@
       <div class="container" data-aos="fade-up">
 
         <div class="section-title">
-          <h2>Contact</h2>
+          <span class="inner-page-eyebrow">Plan your stay</span>
+          <h2>Let’s start a conversation</h2>
         <img src="assets/img/logo.png" alt="Mangat Farms"><br><br>
 
 
@@ -55,10 +58,11 @@
             <div class="info-box mb-4">
               <i class="bx bx-map"></i>
               <h3>Our Address</h3>
-              <p><strong>Meerut : </strong>Behind Jawharnagar  , Rotha Road
+              <p><strong>Meerut:</strong> Behind Jawharnagar, Rotha Road,
               Meerut City, Uttar Pradesh, India 250001<br>
-              <strong>Kanatal :</strong> Mangat Farm Apple Orchard, Chamba Mossurie Road, Kanatal <br>
- <a href="https://www.facebook.com/Mangat-Farms-Meerut-184463172205531/" target="_blank"><i class="bi bi-facebook"></i></a> &nbsp; <a href="https://www.instagram.com/mangatfarms" target="_blank"><i class="bi bi-instagram"></i></a> </p>
+              <strong>Kanatal:</strong> Mangat Farm Apple Orchard,
+              Chamba–Mussoorie Road, Kanatal<br>
+ <a href="https://www.facebook.com/Mangat-Farms-Meerut-184463172205531/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook"></i></a> &nbsp; <a href="https://www.instagram.com/mangatfarms" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a> </p>
             </div>
           </div>
 
@@ -66,7 +70,7 @@
             <div class="info-box  mb-4">
               <i class="bx bx-envelope"></i>
               <h3>Email Us</h3>
-              <p>leojairan@gmail.com</p><br><br>
+              <p><a href="mailto:leojairan@gmail.com">leojairan@gmail.com</a></p><br><br>
             </div>
           </div>
 
@@ -74,7 +78,7 @@
             <div class="info-box  mb-4">
               <i class="bx bx-phone-call"></i>
               <h3>Call Us</h3>
-              <p>+91-8410040300</p><br><br>
+              <p><a href="tel:+918410040300">+91 84100 40300</a></p><br><br>
             </div>
           </div>
 
@@ -90,7 +94,7 @@
           </div>
 
           <div class="col-lg-6">
-            <form post="method" role="form" class="php-email-form" id="contactForm">
+            <form action="contact.php" method="post" role="form" class="php-email-form" id="contactForm">
               <div class="row">
                 <div class="col-md-6 form-group">
                   <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required>
@@ -122,6 +126,7 @@
 
       </div>
     </section><!-- End Contact Section -->
+  <div id="footer-placeholder"></div>
       <!-- Vendor JS Files -->
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
@@ -134,6 +139,8 @@
  
 <script src="assets/js/navbar.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/contact.js"></script>
+<script src="assets/js/footer.js"></script>
   
 
 </body>

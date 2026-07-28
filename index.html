@@ -38,6 +38,8 @@
   <!-- Template Main CSS File -->
   <link href="assets/css/navbar.css" rel="stylesheet">
   <link href="assets/css/style.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/footer.css">
+
 
 
 
@@ -143,6 +145,7 @@
         <a
           href="https://asiatech.in/booking_engine/index3?token=MTAxNzc="
           target="_blank"
+          rel="noopener noreferrer"
           class="hero-book-btn"
         >
           Book Kanatal Stay
@@ -152,6 +155,7 @@
         <a
           href="https://www.youtube.com/watch?v=czCj5hnFaM4"
           target="_blank"
+          rel="noopener noreferrer"
           class="hero-video-btn"
         >
           <span>
@@ -164,36 +168,49 @@
 
     </div>
 
-    <div class="meerut-floating-card">
+    <div class="hero-stay-carousel" aria-label="Explore Mangat Farms destinations">
+      <article class="hero-stay-card active" data-stay-card aria-hidden="false">
+        <span class="hero-stay-badge">Countryside escape</span>
+        <img src="assets/img/meerut.webp" alt="Mangat Farms Meerut countryside stay">
 
-      <div class="meerut-card-badge">
-        Also in Meerut
+        <div class="hero-stay-card-body">
+          <span class="hero-stay-location">
+            <i class="bi bi-geo-alt-fill"></i>
+            Meerut, Uttar Pradesh
+          </span>
+          <h2>Mangat Farms <span>Meerut</span></h2>
+          <p>A peaceful farm retreat near the city, ideal for short breaks and family stays.</p>
+          <a href="meerut.html">
+            Explore Meerut
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </article>
+
+      <article class="hero-stay-card" data-stay-card aria-hidden="true">
+        <span class="hero-stay-badge">Mountain retreat</span>
+        <img src="assets/img/portfolio/kana1.jpg" alt="Mangat Farms Kanatal mountain stay">
+
+        <div class="hero-stay-card-body">
+          <span class="hero-stay-location">
+            <i class="bi bi-geo-alt-fill"></i>
+            Kanatal, Uttarakhand
+          </span>
+          <h2>Mangat Farms <span>Kanatal</span></h2>
+          <p>A peaceful Himalayan orchard stay with scenic views and slow mountain living.</p>
+          <a href="kanatal.html" tabindex="-1">
+            Explore Kanatal
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </article>
+
+      <div class="hero-stay-controls" aria-label="Choose a destination">
+        <button type="button" class="active" data-stay-slide="0"
+          aria-label="Show Meerut stay" aria-current="true"></button>
+        <button type="button" data-stay-slide="1"
+          aria-label="Show Kanatal stay" aria-current="false"></button>
       </div>
-
-      <div class="meerut-card-image"></div>
-
-      <div class="meerut-card-body">
-
-        <h2>
-          Mangat Farms
-          <span>Meerut</span>
-        </h2>
-
-        <p>
-          A serene countryside farm retreat close to the city — perfect
-          for a quick escape.
-        </p>
-
-        <a
-          href="https://www.airbnb.co.in/rooms/622867856375178178?viralityEntryPoint=1&s=76"
-          target="_blank"
-        >
-          Explore Meerut Stay
-          <i class="bi bi-arrow-right"></i>
-        </a>
-
-      </div>
-
     </div>
 
   </div>
@@ -290,12 +307,12 @@
 
         <div class="about-actions">
 
-          <a href="#rooms" class="about-primary-btn">
+          <a href="kanatal.html" class="about-primary-btn">
             Explore Our Stays
             <i class="bi bi-arrow-right"></i>
           </a>
 
-          <a href="#gallery" class="about-gallery-btn">
+          <a href="gallery.html" class="about-gallery-btn">
             <span>
               <i class="bi bi-play-circle"></i>
             </span>
@@ -761,7 +778,7 @@
 
 
     <!-- ======= Cta Section ======= -->
-    <section id="cta" class="cta">
+    <!-- <section id="cta" class="cta">
       <div class="container" data-aos="zoom-in">
         <br>
         <br>
@@ -774,9 +791,9 @@
               very peaceful environment you would be stepping into .</i><br>
             <strong>For any query please call on : +91-8410040300</strong>
           </p>
-          <!--   <a class="cta-btn" href=" https://abnb.me/fn2efsSlKyb" target="_blank">Kanatal</a>
+            <a class="cta-btn" href=" https://abnb.me/fn2efsSlKyb" target="_blank">Kanatal</a>
 			&nbsp;&nbsp;&nbsp;
-			   <a class="cta-btn" href="https://abnb.me/ruFQM2Xl0xb" target="_blank">Meerut</a>-->
+			   <a class="cta-btn" href="https://abnb.me/ruFQM2Xl0xb" target="_blank">Meerut</a>
 
 
 
@@ -806,7 +823,7 @@
         <br>
 
       </div>
-    </section><!-- End Cta Section -->
+    </section>End Cta Section -->
 
 
 
@@ -817,7 +834,7 @@
 
     <!-- ======= Testimonials Section ======= -->
     <section id="testimonial" class="testimonial-section">
-      <div class="container">
+      <div class="container-fluid testimonial-container">
 
         <div class="testimonial-heading" data-aos="fade-up">
           <span>Guest Experiences</span>
@@ -831,10 +848,6 @@
         </div>
 
         <div class="testimonial-slider-area" data-aos="fade-up" data-aos-delay="100">
-
-          <button type="button" class="testimonial-arrow testimonial-prev" aria-label="Previous testimonial">
-            <i class="bi bi-arrow-left"></i>
-          </button>
 
           <div class="swiper testimonial-slider">
             <div class="swiper-wrapper">
@@ -868,7 +881,153 @@
                   </footer>
                 </article>
               </div>
+              <!-- ---------next slide-------- -->
+               <div class="swiper-slide">
+                <article class="testimonial-card">
+                  <span class="testimonial-place">Meerut Farm Stay</span>
 
+                  <div class="testimonial-stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+
+                  <p>
+                I went to Mangat Farms, kanatal with family for 3 days. Host and property owner Mr. Ranjit was very courteous and his team offered us great services. Rooms were spacious and were thoughtfully designed. Vast valley view from balconies is pretty majestic. They also have lot of ample space to sit, relax and for leisure. I would love to visit again. Thanks to Mangat Farms team.
+                  </p>
+
+                  <footer class="testimonial-author">
+                    <img src="https://lh3.googleusercontent.com/a-/ALV-UjVij1c4psiF_sQ5pNYubbIXbAihSmOzIGu8MwTfUjZTuR6TUiFHEw=s80-rp-mo-ba12-br100" alt="mridul chadha" loading="lazy">
+
+                    <div>
+                      <h3>mridul chadha </h3>
+                      <span>June 2026</span>
+                    </div>
+                  </footer>
+                </article>
+              </div>
+  <!-- ---------next slide-------- -->
+               <div class="swiper-slide">
+                <article class="testimonial-card">
+                  <span class="testimonial-place">Meerut Farm Stay</span>
+
+                  <div class="testimonial-stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+
+                  <p>
+                   I had a wonderful experience staying at this homestay. The owner’s behavior was truly warm and welcoming, making us feel comfortable right from the start. The staff services were excellent—very attentive, polite, and always ready to help.
+A special mention to the chef, who prepared food just like home. Every meal was fresh, delicious, and made with care, which added a personal touch to our stay.
+Overall, it was a pleasant and memorable experience. Highly recommended!
+                  </p>
+
+                  <footer class="testimonial-author">
+                    <img src="https://lh3.googleusercontent.com/a-/ALV-UjVQmB8LBykNrLQLssn1pjNfRIXlAGPSUYRqJ4I35T-NdPkIrLzJ=s80-rp-mo-ba12-br100" alt="vijay bhardwaj" loading="lazy">
+
+                    <div>
+                      <h3>vijay bhardwaj</h3>
+                      <span>April 2026</span>
+                    </div>
+                  </footer>
+                </article>
+              </div>
+  <!-- ---------next slide-------- -->
+               <div class="swiper-slide">
+                <article class="testimonial-card">
+                  <span class="testimonial-place">Meerut Farm Stay</span>
+
+                  <div class="testimonial-stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+
+                  <p>
+                    I highly recommend Mangat Farms Kanatal for a peaceful and refreshing getaway. The property is truly beautiful, surrounded by nature and offering breathtaking views of the hills and valleys.
+The rooms are very spacious, clean, and thoughtfully designed, providing a comfortable and relaxing stay. The entire property is nicely maintained, which adds to the overall charm and experience.
+One of the highlights is the serene atmosphere and outstanding views you can enjoy right from the rooms and outdoor areas. The food is also very good—fresh, delicious, and satisfying, making the stay even more enjoyable.
+Overall, it’s a perfect place for anyone looking to unwind in nature with comfort, great hospitality, and scenic beauty.
+                  </p>
+
+                  <footer class="testimonial-author">
+                    <img src="https://lh3.googleusercontent.com/a/ACg8ocLdS_ye4CNATWz4dUOMbL2AhIsPhHwek6o3QTWJCBfWWKzbHMY=s80-rp-mo-br100" alt="Dhruv Kapoor" loading="lazy">
+
+                    <div>
+                      <h3>Dhruv Kapoor</h3>
+                      <span>March 2026</span>
+                    </div>
+                  </footer>
+                </article>
+              </div>
+  <!-- ---------next slide-------- -->
+               <div class="swiper-slide">
+                <article class="testimonial-card">
+                  <span class="testimonial-place">Meerut Farm Stay</span>
+
+                  <div class="testimonial-stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+
+                  <p>
+                    5/5 stars - Absolutely the Best Homestay in Kanatal!
+Just returned from an unforgettable vacation at this gem in Kanatal, and it was hands down the best homestay experience we’ve had! Nestled in a peaceful hill paradise with breathtaking panoramic hill views from every corner – especially at their charming Hill View Cafe, where you can sip on fresh brews while soaking in the misty mountains.
+The amenities are top-notch – cozy rooms, spotless facilities, and thoughtful touches that make you feel right at home.Every meal was a burst of flavour – fresh, homemade, and insanely tasty, with vegetarian options that hit all the right spots.
+A huge shoutout to our host, Mr. Ranjeet – such a humble, warm, and genuinely great person who made our stay even more special with his personal touch and hospitality. Peaceful vibes, stunning scenery, and this level of care made everything perfect. If you’re heading to Kanatal, this is THE place to book. Highly recommend – we’ll be back!
+                  </p>
+
+                  <footer class="testimonial-author">
+                    <img src="https://lh3.googleusercontent.com/a/ACg8ocJJN8CLNKMTx1ZnEF-GXRC8f9r17Nmm3W1pkCw2pJ_NPRdAzQ=s80-rp-mo-br100" alt="Ashish Sharma" loading="lazy">
+
+                    <div>
+                      <h3>Ashish Sharma</h3>
+                      <span>May 2026</span>
+                    </div>
+                  </footer>
+                </article>
+              </div>
+  <!-- ---------next slide-------- -->
+               <div class="swiper-slide">
+                <article class="testimonial-card">
+                  <span class="testimonial-place">Meerut Farm Stay</span>
+
+                  <div class="testimonial-stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+
+                  <p>
+                    It’s a property with amazing location, great view and a lot of warmth. It’s actually a farm stay inside an apple orchard.
+Ample parking is also available. The people here take good care and hosts go extra mile to make sure your stay and entire experience is next level. They arranged trekking, bon fire and local Garhwali food for us.
+I’m coming back for sure.
+                  </p>
+
+                  <footer class="testimonial-author">
+                    <img src="https://lh3.googleusercontent.com/a-/ALV-UjU-qi_p3POVbcVCfbFkdKXh0LRtVL4r2v3aBYSFrYYdHRjYYJYp=s80-rp-mo-ba12-br100" alt="
+Utkarsh Jain" loading="lazy">
+
+                    <div>
+                      <h3>Utkarsh Jain</h3>
+                      <span>June 2026</span>
+                    </div>
+                  </footer>
+                </article>
+              </div>
+  <!-- ---------next slide-------- -->
               <div class="swiper-slide">
                 <article class="testimonial-card">
                   <span class="testimonial-place">Meerut Farm Stay</span>
@@ -1075,13 +1234,19 @@
             </div>
           </div>
 
-          <button type="button" class="testimonial-arrow testimonial-next" aria-label="Next testimonial">
-            <i class="bi bi-arrow-right"></i>
-          </button>
-
         </div>
 
         <div class="testimonial-footer">
+          <!-- <div class="testimonial-navigation">
+            <button type="button" class="testimonial-arrow testimonial-prev" aria-label="Previous testimonial">
+              <i class="bi bi-arrow-left"></i>
+            </button>
+
+            <button type="button" class="testimonial-arrow testimonial-next" aria-label="Next testimonial">
+              <i class="bi bi-arrow-right"></i>
+            </button>
+          </div> -->
+
           <div class="testimonial-pagination"></div>
 
           <div class="testimonial-count">
@@ -1093,6 +1258,40 @@
 
       </div>
     </section><!-- End Testimonials Section -->
+
+    <div class="modal fade testimonial-modal" id="testimonialModal" tabindex="-1"
+      aria-labelledby="testimonialModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <button type="button" class="testimonial-modal-close" data-bs-dismiss="modal"
+            aria-label="Close testimonial">
+            <i class="bi bi-x-lg"></i>
+          </button>
+
+          <div class="modal-body">
+            <span class="testimonial-modal-place"></span>
+
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+
+            <p class="testimonial-modal-text"></p>
+
+            <div class="testimonial-modal-author">
+              <img alt="">
+              <div>
+                <h3 id="testimonialModalTitle"></h3>
+                <span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <section id="location" class="mf-location-section">
       <div class="container mf-location-container">
@@ -1114,11 +1313,13 @@
           </p>
 
           <div class="mf-location-toggle" role="tablist">
-            <button type="button" class="active" data-location="kanatal">
+            <button type="button" class="active" data-location="kanatal"
+              role="tab" aria-selected="true">
               Kanatal
             </button>
 
-            <button type="button" data-location="meerut">
+            <button type="button" data-location="meerut"
+              role="tab" aria-selected="false">
               Meerut
             </button>
           </div>
@@ -1131,7 +1332,7 @@
               <div>
                 <h3>Address</h3>
                 <p id="location-address">
-                  Mangat Farms, Kanatal, Uttarakhand, India
+                  Mangat Farm Apple Orchard, Chamba–Mussoorie Road, Kanatal
                 </p>
               </div>
             </div>
@@ -1169,7 +1370,7 @@
               <i class="bi bi-arrow-right"></i>
             </a>
 
-            <a href="#contact" class="mf-location-btn outline">
+            <a href="contact.html" class="mf-location-btn outline">
               Contact Us
             </a>
 
@@ -1180,29 +1381,14 @@
         <div class="mf-location-map" data-aos="fade-left">
 
           <div class="mf-map-card">
-
-            <div class="mf-map-lines"></div>
-
-            <span class="mf-map-point mf-point-view">
-              <span></span>
-              Viewpoint
-            </span>
-
-            <span class="mf-map-point mf-point-parking">
-              <span></span>
-              Parking
-            </span>
-
-            <div class="mf-map-route"></div>
-
-            <div class="mf-map-main-point">
-              <span></span>
-            </div>
-
-            <div class="mf-map-label" id="map-location-name">
-              Kanatal Retreat
-            </div>
-
+            <iframe
+              id="location-map"
+              title="Google Map showing Mangat Farms, Kanatal"
+              src="https://www.google.com/maps?q=Mangat%20Farm%20Apple%20Orchard%2C%20Chamba-Mussoorie%20Road%2C%20Kanatal&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
           </div>
 
         </div>
@@ -1215,19 +1401,8 @@
   </main><!-- End #main -->
 
   <!-- ======= Footer ======= -->
-  <footer id="footer">
-
-
-    <div class="container">
-      <div class="copyright">
-        &copy; Copyright <strong><span>Mangat Farms</strong>. All Rights Reserved
-      </div>
-      <div class="credits">
-
-        Designed by <a href="https://1100.in/">agencyeleven100</a>
-      </div>
-    </div>
-  </footer><!-- End Footer -->
+ <div id="footer-placeholder"></div>
+ <!-- End Footer -->
 
   <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
       class="bi bi-arrow-up-short"></i></a>
@@ -1309,35 +1484,38 @@
 
   <!-- -----------nav.js------------ -->
 
-
+<script src="assets/js/footer.js"></script>
   <script src="assets/js/navbar.js"></script>
   <script src="assets/js/main.js"></script>
 
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
-  <a href="https://asiatech.in/booking_engine/index3?token=MTAxNzc=" target="_blank"> <img src="book-now.png"
-      class="book-now"></a>
+  <!-- <a href="https://asiatech.in/booking_engine/index3?token=MTAxNzc=" target="_blank"> <img src="book-now.png" lass="book-now"></a> -->
   <!-- ---------index page location js----------- -->
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       const locationData = {
         kanatal: {
-          address: "Mangat Farms, Kanatal, Uttarakhand, India",
+          address: "Mangat Farm Apple Orchard, Chamba–Mussoorie Road, Kanatal",
           type: "Himalayan orchard retreat with peaceful mountain views.",
           travel:
             "Best reached by road. Ideal for guests looking for quiet nature, fresh air and a slow mountain stay.",
-          mapName: "Kanatal Retreat",
+          mapTitle: "Google Map showing Mangat Farms, Kanatal",
+          mapUrl:
+            "https://www.google.com/maps?q=Mangat%20Farm%20Apple%20Orchard%2C%20Chamba-Mussoorie%20Road%2C%20Kanatal&output=embed",
           bookText: "Book Kanatal",
           bookLink:
             "https://asiatech.in/booking_engine/index3?token=MTAxNzc="
         },
 
         meerut: {
-          address: "Mangat Farms, Meerut, Uttar Pradesh, India",
+          address: "Behind Jawharnagar, Rotha Road, Meerut City, Uttar Pradesh, India 250001",
           type: "Countryside farm stay surrounded by greenery and open skies.",
           travel:
             "A comfortable road trip from Delhi NCR, Ghaziabad and nearby cities. Perfect for short breaks, family stays and farm experiences.",
-          mapName: "Meerut Farm Stay",
+          mapTitle: "Google Map showing Mangat Farms, Meerut",
+          mapUrl:
+            "https://www.google.com/maps?q=Behind%20Jawharnagar%2C%20Rotha%20Road%2C%20Meerut%20City%2C%20Uttar%20Pradesh%20250001%2C%20India&output=embed",
           bookText: "Book Meerut",
           bookLink:
             "https://www.airbnb.co.in/rooms/622867856375178178?viralityEntryPoint=1&s=76"
@@ -1356,8 +1534,8 @@
       const travel =
         document.getElementById("location-travel");
 
-      const mapName =
-        document.getElementById("map-location-name");
+      const locationMap =
+        document.getElementById("location-map");
 
       const bookLink =
         document.getElementById("location-book-link");
@@ -1370,17 +1548,17 @@
         address.textContent = item.address;
         type.textContent = item.type;
         travel.textContent = item.travel;
-        mapName.textContent = item.mapName;
+        locationMap.src = item.mapUrl;
+        locationMap.title = item.mapTitle;
 
         bookLink.href = item.bookLink;
         bookLink.innerHTML =
           item.bookText + ' <i class="bi bi-arrow-right"></i>';
 
         buttons.forEach(function (button) {
-          button.classList.toggle(
-            "active",
-            button.dataset.location === locationKey
-          );
+          const isActive = button.dataset.location === locationKey;
+          button.classList.toggle("active", isActive);
+          button.setAttribute("aria-selected", String(isActive));
         });
       }
 

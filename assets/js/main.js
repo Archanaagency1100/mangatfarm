@@ -220,6 +220,65 @@
       return;
     }
 
+    const testimonialModalElement =
+      document.getElementById("testimonialModal");
+    const testimonialWordLimit = 32;
+
+    sliderElement.querySelectorAll(".testimonial-card").forEach(function (card) {
+      const review = card.querySelector("p");
+
+      if (!review) return;
+
+      const fullText = review.textContent.replace(/\s+/g, " ").trim();
+      const words = fullText.split(" ");
+
+      card.dataset.testimonialText = fullText;
+
+      if (words.length <= testimonialWordLimit) return;
+
+      review.textContent =
+        words.slice(0, testimonialWordLimit).join(" ") + "\u2026";
+
+      const readMoreButton = document.createElement("button");
+      readMoreButton.type = "button";
+      readMoreButton.className = "testimonial-read-more";
+      readMoreButton.textContent = "Read more";
+      readMoreButton.setAttribute("aria-label", "Read full testimonial");
+      review.insertAdjacentElement("afterend", readMoreButton);
+    });
+
+    if (testimonialModalElement && typeof bootstrap !== "undefined") {
+      const testimonialModal =
+        bootstrap.Modal.getOrCreateInstance(testimonialModalElement);
+
+      sliderElement.addEventListener("click", function (event) {
+        const readMoreButton = event.target.closest(".testimonial-read-more");
+
+        if (!readMoreButton) return;
+
+        const card = readMoreButton.closest(".testimonial-card");
+        const authorImage = card.querySelector(".testimonial-author img");
+        const authorName = card.querySelector(".testimonial-author h3");
+        const authorDate = card.querySelector(".testimonial-author span");
+
+        testimonialModalElement.querySelector(".testimonial-modal-place").textContent =
+          card.querySelector(".testimonial-place").textContent.trim();
+        testimonialModalElement.querySelector(".testimonial-modal-text").textContent =
+          card.dataset.testimonialText;
+        testimonialModalElement.querySelector(".testimonial-modal-author h3").textContent =
+          authorName.textContent.trim();
+        testimonialModalElement.querySelector(".testimonial-modal-author span").textContent =
+          authorDate.textContent.trim();
+
+        const modalImage =
+          testimonialModalElement.querySelector(".testimonial-modal-author img");
+        modalImage.src = authorImage.src;
+        modalImage.alt = authorImage.alt;
+
+        testimonialModal.show();
+      });
+    }
+
     if (
       window.mfTestimonialSwiper &&
       typeof window.mfTestimonialSwiper.destroy === "function"
@@ -252,20 +311,50 @@
 
     window.mfTestimonialSwiper = new Swiper(sliderElement, {
       loop: true,
-      speed: 1100,
-      centeredSlides: true,
+      speed: 5000,
+      centeredSlides: false,
       grabCursor: true,
-      slidesPerView: "auto",
-      spaceBetween: 10,
+      slidesPerView: 1.15,
+      slidesPerGroup: 1,
+      spaceBetween: 16,
       watchSlidesProgress: true,
-      slideToClickedSlide: true,
       observer: true,
       observeParents: true,
+      loopAdditionalSlides: 8,
+      allowTouchMove: true,
+      freeMode: {
+        enabled: true,
+        momentum: false
+      },
+
+      breakpoints: {
+        576: {
+          slidesPerView: 2,
+          spaceBetween: 16
+        },
+        768: {
+          slidesPerView: 3,
+          spaceBetween: 18
+        },
+        992: {
+          slidesPerView: 4,
+          spaceBetween: 18
+        },
+        1200: {
+          slidesPerView: 5,
+          spaceBetween: 20
+        },
+        1600: {
+          slidesPerView: 6,
+          spaceBetween: 22
+        }
+      },
 
       autoplay: {
-        delay: 5200,
+        delay: 0,
         disableOnInteraction: false,
-        pauseOnMouseEnter: true
+        pauseOnMouseEnter: false,
+        waitForTransition: false
       },
 
       navigation: {
@@ -428,7 +517,11 @@
         Extra scroll height = horizontal distance.
         This makes normal vertical scroll move the cards horizontally.
       */
-      sectionHeight = window.innerHeight + maxMove + 180;
+      const scrollBuffer =
+        window.innerWidth <= 1440 ? 80 : 180;
+
+      sectionHeight =
+        window.innerHeight + maxMove + scrollBuffer;
       section.style.height = sectionHeight + "px";
 
       sectionStart =
@@ -554,4 +647,78 @@
     video.play().catch(function () {
       keepFallbackImage();
     });
+  });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const carousel = document.querySelector(".hero-stay-carousel");
+
+    if (!carousel) return;
+
+    const cards = Array.from(carousel.querySelectorAll("[data-stay-card]"));
+    const controls = Array.from(carousel.querySelectorAll("[data-stay-slide]"));
+
+    if (!cards.length) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let activeIndex = 0;
+    let autoplayTimer = null;
+
+    function showCard(nextIndex) {
+      activeIndex = (nextIndex + cards.length) % cards.length;
+
+      cards.forEach(function (card, index) {
+        const isActive = index === activeIndex;
+        const link = card.querySelector("a");
+
+        card.classList.toggle("active", isActive);
+        card.setAttribute("aria-hidden", String(!isActive));
+        if (link) link.tabIndex = isActive ? 0 : -1;
+      });
+
+      controls.forEach(function (control, index) {
+        const isActive = index === activeIndex;
+        control.classList.toggle("active", isActive);
+        control.setAttribute("aria-current", String(isActive));
+      });
+    }
+
+    function stopAutoplay() {
+      if (!autoplayTimer) return;
+      window.clearInterval(autoplayTimer);
+      autoplayTimer = null;
+    }
+
+    function startAutoplay() {
+      if (reduceMotion || cards.length < 2 || autoplayTimer) return;
+
+      autoplayTimer = window.setInterval(function () {
+        showCard(activeIndex + 1);
+      }, 5000);
+    }
+
+    controls.forEach(function (control) {
+      control.addEventListener("click", function () {
+        showCard(Number(this.dataset.staySlide));
+        stopAutoplay();
+        startAutoplay();
+      });
+    });
+
+    carousel.addEventListener("mouseenter", stopAutoplay);
+    carousel.addEventListener("mouseleave", startAutoplay);
+    carousel.addEventListener("focusin", stopAutoplay);
+    carousel.addEventListener("focusout", function (event) {
+      if (!carousel.contains(event.relatedTarget)) startAutoplay();
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        stopAutoplay();
+      } else {
+        startAutoplay();
+      }
+    });
+
+    showCard(0);
+    startAutoplay();
   });

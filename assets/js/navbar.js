@@ -1,4 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
+  if (!document.querySelector('link[href="assets/css/mobile.css"]')) {
+    const mobileStyles = document.createElement("link");
+    mobileStyles.rel = "stylesheet";
+    mobileStyles.href = "assets/css/mobile.css";
+    document.head.appendChild(mobileStyles);
+  }
+
   const placeholder = document.getElementById("navbar-placeholder");
 
   if (!placeholder) return;
@@ -58,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
               <div class="nav-dropdown-menu destination-menu">
 
-                <a href="index.html#kanatal">
+                <a href="kanatal.html" data-page="kanatal">
 
                   <span class="dropdown-icon">
                     <i class="bi bi-mountains"></i>
@@ -71,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 </a>
 
-                <a href="index.html#meerut">
+                <a href="meerut.html" data-page="meerut">
 
                   <span class="dropdown-icon orange">
                     <i class="bi bi-tree"></i>
@@ -368,11 +375,11 @@ document.addEventListener("DOMContentLoaded", () => {
             </button>
 
             <div class="mobile-submenu">
-              <a href="index.html#kanatal">
+              <a href="kanatal.html" data-page="kanatal">
                 Kanatal
               </a>
 
-              <a href="index.html#meerut">
+              <a href="meerut.html" data-page="meerut">
                 Meerut
               </a>
             </div>
