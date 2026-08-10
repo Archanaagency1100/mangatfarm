@@ -35,8 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
           <div class="mf-footer-column">
             <h2>Book a Stay</h2>
-            <a href="https://asiatech.in/booking_engine/index3?token=MTAxNzc="
-              target="_blank" rel="noopener noreferrer">Kanatal</a>
+            <a href="kanatal.html#rooms">Kanatal</a>
             <a href="https://www.airbnb.co.in/rooms/622867856375178178?viralityEntryPoint=1&s=76"
               target="_blank" rel="noopener noreferrer">Meerut</a>
           </div>

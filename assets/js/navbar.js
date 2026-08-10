@@ -68,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <a href="kanatal.html" data-page="kanatal">
 
                   <span class="dropdown-icon">
-                    <i class="bi bi-mountains"></i>
+                    <i class="bi bi-triangle"></i>
                   </span>
 
                   <span>
@@ -137,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </a>
 
             <a
-              href="https://www.instagram.com/mangatfarms"
+              href="https://www.instagram.com/mangatfarmskanatal/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
@@ -177,9 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
               <!-- Kanatal Booking -->
               <a
-                href="https://asiatech.in/booking_engine/index3?token=MTAxNzc="
-                target="_blank"
-                rel="noopener noreferrer"
+                href="kanatal.html#rooms"
                 class="booking-card booking-card-kanatal"
               >
 
@@ -385,9 +383,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </span>
 
           <a
-            href="https://asiatech.in/booking_engine/index3?token=MTAxNzc="
-            target="_blank"
-            rel="noopener noreferrer"
+            href="kanatal.html#rooms"
             class="mobile-stay-card mobile-kanatal"
           >
 

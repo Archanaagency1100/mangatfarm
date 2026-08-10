@@ -857,7 +857,7 @@
 
   padding: 12px 20px;
 
-  color: red;
+  color: #ffffff;
   background: var(--logo-orange);
 
   border-radius: 6px;
@@ -873,6 +873,89 @@
   background: #b85d10;
 
   transform: translateY(-2px);
+}
+
+.legacy-outline-button,
+.legacy-film-button {
+  cursor: pointer;
+}
+
+button.legacy-outline-button,
+button.legacy-film-button {
+  font: inherit;
+}
+
+button.legacy-film-button {
+  border: 0;
+}
+
+.legacy-film-modal .modal-dialog {
+  max-width: 1080px;
+}
+
+.legacy-film-modal .modal-content {
+  overflow: hidden;
+
+  color: #ffffff;
+  background: #112f3f;
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.42);
+}
+
+.legacy-film-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 23px 25px 20px;
+}
+
+.legacy-film-modal-header span {
+  display: block;
+
+  color: #f0ae6b;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.legacy-film-modal-header h2 {
+  margin: 6px 0 0;
+
+  color: #ffffff;
+
+  font-family: "Playfair Display", serif;
+  font-size: clamp(25px, 3vw, 35px);
+  font-weight: 700;
+}
+
+.legacy-film-modal-header .btn-close {
+  flex: 0 0 auto;
+
+  opacity: 0.9;
+}
+
+.legacy-film-modal-video {
+  overflow: hidden;
+
+  aspect-ratio: 16 / 9;
+
+  background: #000000;
+}
+
+.legacy-film-modal-video iframe {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  border: 0;
 }
 
 .legacy-film-frame {
