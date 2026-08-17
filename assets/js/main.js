@@ -616,39 +616,6 @@
 
     calculateScrollValues();
   });
-  // ------herosection----
-  
-  document.addEventListener("DOMContentLoaded", function () {
-    const hero = document.querySelector(".kanatal-main-hero");
-    const video = document.querySelector(".kanatal-hero-video");
-
-    if (!hero || !video) return;
-
-    function showVideo() {
-      hero.classList.add("video-ready");
-    }
-
-    function keepFallbackImage() {
-      hero.classList.remove("video-ready");
-    }
-
-    video.addEventListener("canplay", function () {
-      showVideo();
-    });
-
-    video.addEventListener("loadeddata", function () {
-      showVideo();
-    });
-
-    video.addEventListener("error", function () {
-      keepFallbackImage();
-    });
-
-    video.play().catch(function () {
-      keepFallbackImage();
-    });
-  });
-
   document.addEventListener("DOMContentLoaded", function () {
     const carousel = document.querySelector(".hero-stay-carousel");
 

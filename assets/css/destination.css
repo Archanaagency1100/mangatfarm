@@ -1031,6 +1031,21 @@ body {
   margin-top: 4px;
 }
 
+.destination-address a {
+  color: var(--dest-blue);
+  font-weight: 800;
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+
+.destination-address a:hover,
+.destination-address a:focus-visible {
+  color: var(--dest-orange);
+  text-decoration: underline;
+}
+
 .destination-visit .destination-btn {
   margin-top: 8px;
 }
